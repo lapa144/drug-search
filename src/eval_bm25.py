@@ -25,6 +25,14 @@ def main():
             qrels[row["qid"]][row["doc_id"]] = int(row["rel"])
 
     index, lengths, avgdl = load_index()
+    judged_ids = {doc_id for rels in qrels.values() for doc_id in rels}
+    missing = judged_ids - lengths.keys()
+    if missing:
+        raise ValueError(
+            f"index.pkl is missing {len(missing)} of the doc_id values in qrels.tsv, "
+            f"including {min(missing)!r}. Check the openFDA snapshot."
+        )
+
     k1, b = 1.2, 0.75
     rankings = {}
     ndcgs = []
