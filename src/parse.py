@@ -5,7 +5,8 @@ from textwrap import shorten
 from zipfile import ZipFile
 
 
-RAW_DIR = Path(__file__).resolve().parents[1] / "data" / "raw"
+ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = ROOT / "data" / "raw"
 CORPUS_PATH = RAW_DIR.parent / "corpus.jsonl"
 MIN_DOCS = 5000
 MIN_WORDS = 20
@@ -62,7 +63,9 @@ def parse_label(label):
 
 
 def iter_documents():
-    for path in sorted(RAW_DIR.glob("drug-label-*.json.zip")):
+    manifest = json.loads((ROOT / "data_manifest.json").read_text(encoding="utf-8"))
+    for part in manifest["partitions"]:
+        path = RAW_DIR / part["name"]
         with ZipFile(path) as archive, archive.open(path.stem) as f:
             for label in json.load(f)["results"]:
                 yield parse_label(label)

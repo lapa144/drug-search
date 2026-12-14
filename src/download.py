@@ -1,38 +1,49 @@
+import hashlib
+import json
 from pathlib import Path
-from zipfile import is_zipfile
 
 import requests
 
 
-URL = "https://api.fda.gov/download.json"
-RAW_DIR = Path(__file__).resolve().parents[1] / "data" / "raw"
-N_PARTS = 2
+ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = ROOT / "data" / "raw"
+CHUNK_SIZE = 1024 * 1024
+
+
+def check_sha256(path, expected):
+    digest = hashlib.sha256()
+    with path.open("rb") as f:
+        while chunk := f.read(CHUNK_SIZE):
+            digest.update(chunk)
+    actual = digest.hexdigest()
+    if actual != expected:
+        raise ValueError(f"SHA-256 mismatch for {path.name}: expected {expected}, got {actual}")
 
 
 def main():
     RAW_DIR.mkdir(parents=True, exist_ok=True)
-    response = requests.get(URL, timeout=30)
-    response.raise_for_status()
-    parts = response.json()["results"]["drug"]["label"]["partitions"]
+    manifest = json.loads((ROOT / "data_manifest.json").read_text(encoding="utf-8"))
+    print("openFDA export:", manifest["export_date"])
 
-    for part in parts[:N_PARTS]:
-        url = part["file"]
-        path = RAW_DIR / url.split("/")[-1]
-        if is_zipfile(path):
-            print("Already downloaded:", path.name)
+    for part in manifest["partitions"]:
+        path = RAW_DIR / part["name"]
+        if path.exists():
+            check_sha256(path, part["sha256"])
+            print("Verified:", path.name)
             continue
 
         print("Downloading:", path.name)
         tmp = path.with_suffix(".zip.part")
-        with requests.get(url, stream=True, timeout=120) as response:
-            response.raise_for_status()
-            with tmp.open("wb") as f:
-                for chunk in response.iter_content(chunk_size=1024 * 1024):
-                    f.write(chunk)
-
-        if not is_zipfile(tmp):
-            raise ValueError(f"Invalid ZIP: {path.name}")
-        tmp.replace(path)
+        try:
+            with requests.get(part["url"], stream=True, timeout=120) as response:
+                response.raise_for_status()
+                with tmp.open("wb") as f:
+                    for chunk in response.iter_content(chunk_size=CHUNK_SIZE):
+                        f.write(chunk)
+            check_sha256(tmp, part["sha256"])
+            tmp.replace(path)
+        finally:
+            tmp.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
