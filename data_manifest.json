@@ -1,0 +1,15 @@
+{
+  "export_date": "2026-12-11",
+  "partitions": [
+    {
+      "name": "drug-label-0001-of-0014.json.zip",
+      "url": "https://download.open.fda.gov/drug/label/drug-label-0001-of-0014.json.zip",
+      "sha256": "e7809fc37e5239a841eb8b0c99734fb68b214ebca0928045264dc76421ff0cf9"
+    },
+    {
+      "name": "drug-label-0002-of-0014.json.zip",
+      "url": "https://download.open.fda.gov/drug/label/drug-label-0002-of-0014.json.zip",
+      "sha256": "b214b0080781689c86ac3a538297a10e717f8da6598b37d4bfead122f9fc2424"
+    }
+  ]
+}
