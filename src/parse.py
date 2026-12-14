@@ -1,10 +1,13 @@
 import json
 import re
 from pathlib import Path
+from textwrap import shorten
 from zipfile import ZipFile
 
 
 RAW_DIR = Path(__file__).resolve().parents[1] / "data" / "raw"
+CORPUS_PATH = RAW_DIR.parent / "corpus.jsonl"
+MIN_DOCS = 5000
 MIN_WORDS = 20
 # В угловых скобках встречаются и обычные фразы.
 TAGS = re.compile(r"</?(?:p|span|em|html|text|content|contentstyleCode)\b[^<>]*>")
@@ -82,15 +85,29 @@ def clean_documents(docs):
 
 if __name__ == "__main__":
     total = 0
+    total_words = 0
     missing_brand = 0
     from_spl = 0
-    for doc in clean_documents(iter_documents()):
-        total += 1
-        if not doc["brand_name"]:
-            missing_brand += 1
-            if not doc["generic_name"]:
-                from_spl += 1
+    tmp = CORPUS_PATH.with_suffix(".jsonl.part")
+    with tmp.open("w", encoding="utf-8") as f:
+        for doc in clean_documents(iter_documents()):
+            f.write(json.dumps(doc, ensure_ascii=False) + "\n")
+            total += 1
+            total_words += len(doc["text"].split())
+            if total == 1:
+                example = {**doc, "text": shorten(doc["text"], width=200)}
+            if not doc["brand_name"]:
+                missing_brand += 1
+                if not doc["generic_name"]:
+                    from_spl += 1
+
+    if total < MIN_DOCS:
+        tmp.unlink()
+        raise ValueError(f"Expected at least {MIN_DOCS} documents, got {total}")
+    tmp.replace(CORPUS_PATH)
 
     print("Clean documents:", total)
+    print(f"Average length: {total_words / total:.1f} words")
     print("Without brand_name:", missing_brand)
     print("Names from SPL:", from_spl)
+    print("Example:", json.dumps(example, ensure_ascii=False, indent=2))
