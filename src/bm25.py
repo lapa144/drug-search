@@ -7,7 +7,7 @@ else:
     from tokenizer import tokenize
 
 
-def bm25_scores(index, lengths, query, k1=1.2, b=0.75):
+def bm25_scores(index, lengths, query, k1=1.2, b=0.75, *, avgdl=None):
     """Возвращает оценки BM25 для документов с термами запроса.
 
     avgdl = sum(lengths.values()) / N
@@ -18,7 +18,8 @@ def bm25_scores(index, lengths, query, k1=1.2, b=0.75):
     N = len(lengths)
     if not N:
         return {}
-    avgdl = sum(lengths.values()) / N
+    if avgdl is None:
+        avgdl = sum(lengths.values()) / N
 
     scores = defaultdict(float)
     for term in tokenize(query):

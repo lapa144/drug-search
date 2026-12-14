@@ -30,6 +30,14 @@ def build_index(docs):
     return dict(index), lengths
 
 
+def load_index():
+    with (DATA_DIR / "index.pkl").open("rb") as f:
+        data = pickle.load(f)
+    lengths = data["lengths"]
+    avgdl = sum(lengths.values()) / len(lengths) if lengths else 0
+    return data["index"], lengths, avgdl
+
+
 if __name__ == "__main__":
     with (DATA_DIR / "corpus.jsonl").open(encoding="utf-8") as f:
         index, lengths = build_index(json.loads(line) for line in f)
