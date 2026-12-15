@@ -1,5 +1,6 @@
 import argparse
 
+from .hyde import hyde_passage, hyde_vector
 from .llm import LLM
 from .passages import doc_passages, load_corpus
 from .rerank import TOP_N, rerank
@@ -39,8 +40,12 @@ class RAG:
         self.llm = llm or LLM()
         self.corpus = load_corpus()
 
-    def retrieve(self, query):
-        return [hit["doc_id"] for hit in self.pipe.search(query, k=TOP_N)]
+    def retrieve(self, query, hyde=True):
+        vector = None
+        if hyde:
+            passage = hyde_passage(self.llm, query)
+            vector = hyde_vector(self.pipe.encoder, query, passage)
+        return [hit["doc_id"] for hit in self.pipe.search(query, k=TOP_N, vector=vector)]
 
     def answer(self, query, ranking=None):
         if ranking is None:
@@ -58,10 +63,12 @@ class RAG:
 def main():
     parser = argparse.ArgumentParser(description="Answer a question from openFDA labels")
     parser.add_argument("query", help="Question in quotes")
+    parser.add_argument("--no-hyde", action="store_true", help="Search with the original query only")
     args = parser.parse_args()
     if not args.query.strip():
         raise SystemExit("Empty query")
-    result = RAG().answer(args.query)
+    rag = RAG()
+    result = rag.answer(args.query, rag.retrieve(args.query, hyde=not args.no_hyde))
     print(result["answer"])
     print()
     for i, p in enumerate(result["passages"], 1):

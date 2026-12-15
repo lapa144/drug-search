@@ -3,8 +3,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
+import numpy as np
+
+from src.hyde import hyde_vector
 from src.llm import LLM
 from src.passages import doc_passages, split_passages
+from src.pipeline import Pipeline
 from src.rag import RAG
 
 
@@ -58,3 +62,25 @@ class GenerationTest(unittest.TestCase):
         prompt = rag.llm.chat.call_args.args[1]
         self.assertIn("[1] B: Do not drive.", prompt)
         self.assertIn("Question: Can I drive?", prompt)
+
+
+class HydeTest(unittest.TestCase):
+    def test_vector_is_normalized_sum(self):
+        encoder = Mock()
+        encoder.encode.side_effect = [np.array([[1.0, 0.0]]), np.array([[0.0, 1.0]])]
+        vector = hyde_vector(encoder, "q", "passage")
+        np.testing.assert_allclose(vector, [2 ** -0.5, 2 ** -0.5])
+        self.assertEqual(encoder.encode.call_args_list[1].args[0], ["passage"])
+
+    def test_pipeline_uses_given_vector(self):
+        pipe = Pipeline.__new__(Pipeline)
+        pipe.index, pipe.lengths, pipe.avgdl = {}, {"a": 1, "b": 1}, 1
+        pipe.ids = [["a", 0], ["b", 0]]
+        pipe.texts = ["A\nx", "B\ny"]
+        pipe.vectors = np.array([[1, 0], [0, 1]])
+        pipe.encoder = Mock()
+        pipe.reranker = Mock()
+        pipe.reranker.predict.side_effect = lambda pairs, **kw: [-float(i) for i in range(len(pairs))]
+        hits = pipe.search("q", 1, vector=np.array([0, 1]))
+        pipe.encoder.encode.assert_not_called()
+        self.assertEqual(hits[0]["doc_id"], "b")

@@ -23,8 +23,11 @@ class Pipeline:
         self.texts = load_texts()
         self.reranker = load_reranker()
 
-    def search(self, query, k=10, *, timings=None):
-        """Возвращает до k документов с фрагментами, которые оценивал MiniLM."""
+    def search(self, query, k=10, *, timings=None, vector=None):
+        """Возвращает до k документов с фрагментами, которые оценивал MiniLM.
+
+        vector заменяет вектор запроса для dense, например вектор HyDE.
+        """
         if not 1 <= k <= TOP_N:
             raise ValueError(f"k must be between 1 and {TOP_N}")
         if not query.strip():
@@ -32,7 +35,8 @@ class Pipeline:
         start = perf_counter()
         bm25 = ranked(bm25_scores(self.index, self.lengths, query, avgdl=self.avgdl))
         after_bm25 = perf_counter()
-        vector = encode_queries(self.encoder, [query])[0]
+        if vector is None:
+            vector = encode_queries(self.encoder, [query])[0]
         after_encoder = perf_counter()
         dense, best = dense_scores(self.ids, self.vectors, vector)
         dense = ranked(dense)
