@@ -1,6 +1,11 @@
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import Mock, patch
 
+from src.llm import LLM
 from src.passages import doc_passages, split_passages
+from src.rag import RAG
 
 
 class PassageTest(unittest.TestCase):
@@ -22,3 +27,34 @@ class PassageTest(unittest.TestCase):
         passages = doc_passages(["a", "b", "c"], corpus, n_docs=2)
         self.assertEqual([(p["doc_id"], p["passage_id"]) for p in passages], [("a", 0), ("c", 0)])
         self.assertEqual(passages[0]["text"], "Same text. More.")
+
+
+class GenerationTest(unittest.TestCase):
+    def test_llm_cache(self):
+        with tempfile.TemporaryDirectory() as tmp, patch("src.llm.requests.post") as post:
+            post.return_value.json.return_value = {"message": {"content": " Answer [1]. "}}
+            path = Path(tmp) / "cache.jsonl"
+            self.assertEqual(LLM(cache_path=path).chat("sys", "q"), "Answer [1].")
+            self.assertEqual(LLM(cache_path=path).chat("sys", "q"), "Answer [1].")
+            post.assert_called_once()
+            options = post.call_args.kwargs["json"]["options"]
+            self.assertEqual((options["temperature"], options["seed"]), (0, 20260605))
+
+    def test_answer_uses_best_passages(self):
+        rag = RAG.__new__(RAG)
+        rag.corpus = {
+            "a": {"display_name": "A", "text": "Take with food. Store cold."},
+            "b": {"display_name": "B", "text": "Do not drive."},
+        }
+        rag.pipe = Mock()
+        rag.pipe.reranker.predict.side_effect = lambda pairs, **kw: [
+            float("drive" in text) for _, text in pairs
+        ]
+        rag.llm = Mock()
+        rag.llm.chat.return_value = "Do not drive [1]."
+        result = rag.answer("Can I drive?", ranking=["a", "b"])
+        self.assertEqual(result["answer"], "Do not drive [1].")
+        self.assertEqual(result["passages"][0]["doc_id"], "b")
+        prompt = rag.llm.chat.call_args.args[1]
+        self.assertIn("[1] B: Do not drive.", prompt)
+        self.assertIn("Question: Can I drive?", prompt)
