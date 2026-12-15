@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 
 from src.dense import dense_scores
-from src.fusion import rrf
+from src.fusion import convex, min_max, rrf
 from src.search import top_k
 
 
@@ -22,3 +22,12 @@ class SearchTest(unittest.TestCase):
         self.assertAlmostEqual(scores["b"], 1 / 62 + 1 / 61)
         self.assertAlmostEqual(scores["c"], 1 / 62)
         self.assertEqual(rrf([], ["b"], k=5), {"b": 1 / 6})
+
+    def test_convex(self):
+        self.assertEqual(min_max({"a": 5, "b": 5}), {"a": 0, "b": 0})
+        b, d = {"a": 2, "b": 1}, {"a": -1, "b": 0, "c": 1}
+        self.assertEqual(convex(b, d, 0.25), {"a": 0.25, "b": 0.5, "c": 0.75})
+        self.assertEqual(convex(b, d, 1), min_max(b))
+        self.assertEqual(convex(b, d, 0), min_max(d))
+        with self.assertRaises(ValueError):
+            convex(b, d, -1)
