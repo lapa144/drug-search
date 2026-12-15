@@ -104,6 +104,9 @@ class FactTest(unittest.TestCase):
         self.assertTrue(supports("bleed;warfarin|anticoagul", "bleeding with anticoagulants"))
         self.assertFalse(supports("bleed;warfarin|anticoagul", "bleeding risk"))
         self.assertTrue(supports("6 to 8|6-8", "every 6-8 hours"))
+        self.assertTrue(supports("below 30|<30|< 30", "eGFR <30 mL/min"))
+        self.assertTrue(supports("<30", "(<30 mL/min)"))
+        self.assertFalse(supports("30", "eGFR 130"))
 
     def test_fact_coverage(self):
         facts = [{"pattern": "dizz"}, {"pattern": "somnolen|drows"}, {"pattern": "ataxia"}]
