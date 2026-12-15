@@ -1,5 +1,6 @@
-from .eval_dense import ROOT, base_pool, base_scores, evaluate, numbers, ranked
+from .eval_dense import ROOT, base_pool, base_scores, evaluate, numbers
 from .fusion import convex, rrf
+from .search import ranked
 
 
 def main():

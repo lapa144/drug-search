@@ -6,7 +6,7 @@ from .bm25 import bm25_scores
 from .dense import dense_runs
 from .embed import read_queries
 from .index import DATA_DIR, load_index
-from .search import top_k
+from .search import ranked
 
 
 ROOT = DATA_DIR.parent
@@ -31,10 +31,6 @@ def base_scores():
             raise ValueError("Corpus and embeddings disagree. Rebuild the index and chunks.")
         bm25 = bm25_scores(index, lengths, queries[qid], avgdl=avgdl)
         yield qid, bm25, dense, best
-
-
-def ranked(scores):
-    return [d for d, _ in top_k(scores, len(scores))]
 
 
 def base_pool(bm25, dense):

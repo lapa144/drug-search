@@ -1,8 +1,9 @@
 from .embed import read_queries
-from .eval_dense import base_scores, ranked
+from .eval_dense import base_scores
 from .fusion import rrf
 from .pool import extend_pool
 from .rerank import TOP_N, load_reranker, load_texts, rerank_hybrid
+from .search import ranked
 
 
 def get_rankings():
