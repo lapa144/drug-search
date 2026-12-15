@@ -40,12 +40,12 @@ class RAG:
         self.llm = llm or LLM()
         self.corpus = load_corpus()
 
-    def retrieve(self, query, hyde=True):
+    def retrieve(self, query, hyde=True, rerank=True):
         vector = None
         if hyde:
             passage = hyde_passage(self.llm, query)
             vector = hyde_vector(self.pipe.encoder, query, passage)
-        return [hit["doc_id"] for hit in self.pipe.search(query, k=TOP_N, vector=vector)]
+        return [hit["doc_id"] for hit in self.pipe.search(query, k=TOP_N, vector=vector, rerank=rerank)]
 
     def answer(self, query, ranking=None):
         if ranking is None:
