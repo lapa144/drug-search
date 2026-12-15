@@ -34,6 +34,14 @@ class PassageTest(unittest.TestCase):
         passages = doc_passages(["a", "b", "c"], corpus, n_docs=2)
         self.assertEqual([(p["doc_id"], p["passage_id"]) for p in passages], [("a", 0), ("c", 0)])
         self.assertEqual(passages[0]["text"], "Same text. More.")
+        corpus["d"] = {"display_name": "D", "text": "Other text. New one."}
+        passages = doc_passages(["c", "d"], corpus, n_docs=2)
+        self.assertEqual([p["text"] for p in passages], ["Other text.", "Other text. New one."])
+        passages = [p["text"] for p in doc_passages(["c", "d"], {
+            "c": {"display_name": "C", "text": "x " * 99 + "end."},
+            "d": {"display_name": "D", "text": "x " * 99 + "end. Tail."},
+        }, n_docs=2)]
+        self.assertEqual(passages, ["x " * 99 + "end.", "Tail."])
 
 
 class GenerationTest(unittest.TestCase):
