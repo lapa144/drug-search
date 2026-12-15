@@ -11,6 +11,7 @@ from src.llm import LLM
 from src.passages import doc_passages, split_passages
 from src.pipeline import Pipeline
 from src.rag import RAG
+from src.rag_metrics import fact_coverage
 
 
 class PassageTest(unittest.TestCase):
@@ -94,3 +95,8 @@ class FactTest(unittest.TestCase):
         self.assertTrue(supports("bleed;warfarin|anticoagul", "bleeding with anticoagulants"))
         self.assertFalse(supports("bleed;warfarin|anticoagul", "bleeding risk"))
         self.assertTrue(supports("6 to 8|6-8", "every 6-8 hours"))
+
+    def test_fact_coverage(self):
+        facts = [{"pattern": "dizz"}, {"pattern": "somnolen|drows"}, {"pattern": "ataxia"}]
+        self.assertAlmostEqual(fact_coverage(facts, "It can cause dizziness and drowsiness."), 2 / 3)
+        self.assertEqual(fact_coverage(facts, ""), 0)
