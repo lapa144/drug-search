@@ -13,6 +13,10 @@ def top_k(scores, k=10):
     return sorted(scores.items(), key=lambda x: (-x[1], x[0]))[:k]
 
 
+def ranked(scores):
+    return [d for d, _ in top_k(scores, len(scores))]
+
+
 def main():
     parser = argparse.ArgumentParser(description="BM25 search over openFDA labels")
     parser.add_argument("query", help="Search query in quotes")

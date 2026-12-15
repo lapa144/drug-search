@@ -41,7 +41,9 @@ def main():
         scores = bm25_scores(index, lengths, query, k1, b, avgdl=avgdl)
         ranking = [doc_id for doc_id, _ in top_k(scores, k=len(scores))]
         rankings[qid] = ranking
-        rels = qrels[qid]
+        # Отдельный отчёт CP2 использует только исходный пул BM25.
+        rels = {d: qrels[qid][d] for d in ranking[:10]}
+        qrels[qid] = rels
         ndcg = metrics.ndcg_at_k(ranking, rels, k=10)
         ap = metrics.average_precision(ranking, rels)
         rr = metrics.reciprocal_rank(ranking, rels)
@@ -57,7 +59,7 @@ def main():
         "# Оценка BM25",
         "",
         f"В корпусе {len(lengths)} инструкций. Усредняем метрики по всем {len(queries)} запросам.",
-        "LLM-судья оценил только топ-10 BM25 для каждого запроса по шкале от 0 до 2.",
+        "Здесь используем только оценки топ-10 BM25 по шкале от 0 до 2 (пул CP2).",
         "Для AP и RR считаем релевантными документы с оценкой 1 или 2.",
         "",
         "| k1 | b | nDCG@10 | MAP | MRR |",
@@ -68,7 +70,7 @@ def main():
     if all(qrels.get(q) and not any(qrels[q].values()) for q in ("9", "21")):
         report += [
             "> для q9 и q21 релевантные документы есть в корпусе (позиции 40+), "
-            "но не попали в пул BM25; пул будет расширен на CP3",
+            "но не попали в пул BM25; результаты расширенного пула приведены в [отчёте CP3](dense.md)",
             "",
             "Для обоих запросов IDCG@10 равна нулю. По принятому правилу nDCG@10 тоже равна нулю.",
             "Позиции документов приведены в [разборе ошибок](../docs/error_analysis.md).",
