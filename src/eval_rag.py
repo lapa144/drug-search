@@ -18,12 +18,13 @@ METRICS = ["nDCG@10"] + RAG_METRICS
 
 def get_runs(rag, queries):
     pipe = rag.pipe
-    runs = {"BM25": {}, "Final": {}, "Final без реранкера": {}}
+    runs = {"BM25": {}, "Final": {}, "Final без реранкера": {}, "Final без HyDE": {}}
     for qid, query in queries.items():
         scores = bm25_scores(pipe.index, pipe.lengths, query, avgdl=pipe.avgdl)
         runs["BM25"][qid] = ranked(scores)
         runs["Final"][qid] = rag.retrieve(query)
         runs["Final без реранкера"][qid] = rag.retrieve(query, rerank=False)
+        runs["Final без HyDE"][qid] = rag.retrieve(query, hyde=False)
     return runs
 
 
@@ -94,7 +95,8 @@ def main():
         "Формулы в [README](../README.md).",
         "",
         "Final — BM25 и dense с HyDE, RRF с k=60 и MiniLM на первых 100 документах. "
-        "В абляции без реранкера документы идут в порядке RRF, выбор фрагментов не меняется.",
+        "В абляции без реранкера документы идут в порядке RRF, выбор фрагментов не меняется. "
+        "Без HyDE dense получает исходный запрос, это поиск CP3.",
         "",
         "| Система | " + " | ".join(METRICS) + " | Оценено в топ-10 |",
         "| --- |" + " ---: |" * (len(METRICS) + 1),
