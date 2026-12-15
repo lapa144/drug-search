@@ -1,6 +1,7 @@
 import argparse
 import sys
 from pathlib import Path
+from time import perf_counter
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -22,16 +23,22 @@ class Pipeline:
         self.texts = load_texts()
         self.reranker = load_reranker()
 
-    def search(self, query, k=10):
+    def search(self, query, k=10, *, timings=None):
         """Возвращает до k документов с фрагментами, которые оценивал MiniLM."""
         if not 1 <= k <= TOP_N:
             raise ValueError(f"k must be between 1 and {TOP_N}")
         if not query.strip():
             return []
-        bm25 = bm25_scores(self.index, self.lengths, query, avgdl=self.avgdl)
+        start = perf_counter()
+        bm25 = ranked(bm25_scores(self.index, self.lengths, query, avgdl=self.avgdl))
+        after_bm25 = perf_counter()
         vector = encode_queries(self.encoder, [query])[0]
+        after_encoder = perf_counter()
         dense, best = dense_scores(self.ids, self.vectors, vector)
-        hybrid = ranked(rrf(ranked(bm25), ranked(dense)))
+        dense = ranked(dense)
+        after_dense = perf_counter()
+        hybrid = ranked(rrf(bm25, dense))
+        after_rrf = perf_counter()
         head = rerank_hybrid(self.reranker, query, hybrid, best, self.texts)
         results = []
         for doc_id, score in head[:k]:
@@ -43,6 +50,16 @@ class Pipeline:
                 "chunk_id": self.ids[row][1],
                 "text": text,
                 "score": score,
+            })
+        if timings is not None:
+            end = perf_counter()
+            timings.update({
+                "BM25": after_bm25 - start,
+                "BGE": after_encoder - after_bm25,
+                "Dense": after_dense - after_encoder,
+                "RRF": after_rrf - after_dense,
+                "MiniLM": end - after_rrf,
+                "Итого": end - start,
             })
         return results
 
