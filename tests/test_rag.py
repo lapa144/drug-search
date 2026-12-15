@@ -5,6 +5,7 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 
+from src.eval_rag import bootstrap_ci, permutation_test
 from src.facts import supports
 from src.hyde import hyde_vector
 from src.llm import LLM
@@ -121,3 +122,18 @@ class FactTest(unittest.TestCase):
         pipe.reranker.predict.assert_not_called()
         self.assertEqual([h["doc_id"] for h in hits], ["a", "b"])
         self.assertAlmostEqual(hits[0]["score"], 2 / 61)
+
+
+class PairedTest(unittest.TestCase):
+    def test_permutation(self):
+        self.assertEqual(permutation_test([0, 0, 0]), 1)
+        # Из 8 вариантов знаков только два дают |среднее| = 1.
+        self.assertAlmostEqual(permutation_test([1, 1, 1]), 0.25, delta=0.02)
+        self.assertLess(permutation_test([0.5] * 20), 0.001)
+
+    def test_bootstrap(self):
+        lo, hi = bootstrap_ci([0.2] * 10)
+        self.assertAlmostEqual(lo, 0.2)
+        self.assertAlmostEqual(hi, 0.2)
+        lo, hi = bootstrap_ci([0, 1] * 10)
+        self.assertTrue(lo < 0.5 < hi)

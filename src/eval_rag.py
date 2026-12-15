@@ -1,7 +1,9 @@
 from statistics import mean
 
+import numpy as np
+
 from .bm25 import bm25_scores
-from .embed import read_queries
+from .embed import SEED, read_queries
 from .eval_dense import ROOT, load_qrels
 from .facts import load_facts, supports
 from .llm import MODEL, model_digest
@@ -14,6 +16,39 @@ from .search import ranked
 
 RAG_METRICS = ["Fact coverage", "Context precision", "Context recall"]
 METRICS = ["nDCG@10"] + RAG_METRICS
+
+
+def permutation_test(delta, n=10000):
+    """Двусторонний парный тест: случайно меняем знак разницы по каждому запросу."""
+    delta = np.asarray(delta, dtype=float)
+    signs = np.random.default_rng(SEED).choice([-1, 1], size=(n, len(delta)))
+    samples = np.abs((signs * delta).mean(axis=1))
+    return (np.sum(samples >= abs(delta.mean()) - 1e-12) + 1) / (n + 1)
+
+
+def bootstrap_ci(delta, n=10000):
+    """95%-й интервал средней разницы, запросы берём с возвращением."""
+    delta = np.asarray(delta, dtype=float)
+    samples = np.random.default_rng(SEED).choice(delta, size=(n, len(delta)), replace=True)
+    return np.percentile(samples.mean(axis=1), [2.5, 97.5])
+
+
+def paired_test(rows, name, base):
+    lines = [
+        "| Метрика | Запросов | " + name + " | " + base + " | Разница | 95% CI | p |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for metric in METRICS:
+        qids = [q for q, row in rows[name].items() if metric in row]
+        a = [rows[name][q][metric] for q in qids]
+        b = [rows[base][q][metric] for q in qids]
+        delta = np.subtract(a, b)
+        lo, hi = bootstrap_ci(delta)
+        lines.append(
+            f"| {metric} | {len(qids)} | {mean(a):.4f} | {mean(b):.4f} | {delta.mean():+.4f} "
+            f"| [{lo:+.4f}, {hi:+.4f}] | {permutation_test(delta):.4f} |"
+        )
+    return lines
 
 
 def get_runs(rag, queries):
@@ -117,7 +152,19 @@ def main():
     for qid in facts:
         values = " | ".join(f"{rows[name][qid]['Fact coverage']:.2f}" for name in runs)
         report.append(f"| {qid} | {len(facts[qid])} | {values} |")
-    report += ["", "[Ответы итоговой системы](rag_answers.md)"]
+    report += [
+        "",
+        "## Парный тест Final и BM25",
+        "",
+        "Сравниваем значения по одним и тем же запросам. p — двусторонний перестановочный тест: "
+        "в каждой из 10 000 выборок случайно меняем знак разницы по каждому запросу. "
+        "95%-й интервал — парный бутстрэп средней разницы, 10 000 выборок с возвращением. "
+        "Seed 20260605. Поправку на множественные сравнения не делаем.",
+        "",
+        *paired_test(rows, "Final", "BM25"),
+        "",
+        "[Ответы итоговой системы](rag_answers.md)",
+    ]
     (ROOT / "results/rag.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     write_answers(answers["Final"], facts, ROOT / "results/rag_answers.md")
     print("\n".join(report[:12 + len(runs)]))
