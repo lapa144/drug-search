@@ -11,7 +11,7 @@ from src.llm import LLM
 from src.passages import doc_passages, split_passages
 from src.pipeline import Pipeline
 from src.rag import RAG
-from src.rag_metrics import fact_coverage
+from src.rag_metrics import context_precision, context_recall, fact_coverage
 
 
 class PassageTest(unittest.TestCase):
@@ -100,3 +100,10 @@ class FactTest(unittest.TestCase):
         facts = [{"pattern": "dizz"}, {"pattern": "somnolen|drows"}, {"pattern": "ataxia"}]
         self.assertAlmostEqual(fact_coverage(facts, "It can cause dizziness and drowsiness."), 2 / 3)
         self.assertEqual(fact_coverage(facts, ""), 0)
+
+    def test_context_precision_recall(self):
+        facts = [{"pattern": "dizz"}, {"pattern": "ataxia"}, {"pattern": "edema"}]
+        passages = [{"text": "nausea"}, {"text": "dizziness"}, {"text": "ataxia and dizziness"}]
+        self.assertAlmostEqual(context_recall(facts, passages), 2 / 3)
+        self.assertAlmostEqual(context_precision(facts, passages), (1 / 2 + 2 / 3) / 2)
+        self.assertEqual(context_precision(facts, passages[:1]), 0)
