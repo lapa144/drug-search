@@ -107,3 +107,17 @@ class FactTest(unittest.TestCase):
         self.assertAlmostEqual(context_recall(facts, passages), 2 / 3)
         self.assertAlmostEqual(context_precision(facts, passages), (1 / 2 + 2 / 3) / 2)
         self.assertEqual(context_precision(facts, passages[:1]), 0)
+
+    def test_pipeline_without_reranker(self):
+        pipe = Pipeline.__new__(Pipeline)
+        pipe.index, pipe.lengths, pipe.avgdl = {"x": [("a", 1)]}, {"a": 1, "b": 1}, 1
+        pipe.ids = [["a", 0], ["b", 0]]
+        pipe.texts = ["A\nx", "B\ny"]
+        pipe.vectors = np.array([[1, 0], [0, 1]])
+        pipe.encoder = Mock()
+        pipe.encoder.encode.return_value = np.array([[1, 0]])
+        pipe.reranker = Mock()
+        hits = pipe.search("x", 2, rerank=False)
+        pipe.reranker.predict.assert_not_called()
+        self.assertEqual([h["doc_id"] for h in hits], ["a", "b"])
+        self.assertAlmostEqual(hits[0]["score"], 2 / 61)

@@ -18,11 +18,12 @@ METRICS = ["nDCG@10"] + RAG_METRICS
 
 def get_runs(rag, queries):
     pipe = rag.pipe
-    runs = {"BM25": {}, "Final": {}}
+    runs = {"BM25": {}, "Final": {}, "Final без реранкера": {}}
     for qid, query in queries.items():
         scores = bm25_scores(pipe.index, pipe.lengths, query, avgdl=pipe.avgdl)
         runs["BM25"][qid] = ranked(scores)
         runs["Final"][qid] = rag.retrieve(query)
+        runs["Final без реранкера"][qid] = rag.retrieve(query, rerank=False)
     return runs
 
 
@@ -89,7 +90,11 @@ def main():
         f"Метрики RAG — по {len(facts)} запросам со [списком фактов](../judging/facts.tsv), "
         f"всего {sum(map(len, facts.values()))} фактов.",
         "В контекст попадают 5 фрагментов из первых 5 инструкций с разным текстом. "
-        "Фрагменты выбирает MiniLM по исходному запросу. Формулы в [README](../README.md).",
+        "Фрагменты во всех системах выбирает MiniLM по исходному запросу. "
+        "Формулы в [README](../README.md).",
+        "",
+        "Final — BM25 и dense с HyDE, RRF с k=60 и MiniLM на первых 100 документах. "
+        "В абляции без реранкера документы идут в порядке RRF, выбор фрагментов не меняется.",
         "",
         "| Система | " + " | ".join(METRICS) + " | Оценено в топ-10 |",
         "| --- |" + " ---: |" * (len(METRICS) + 1),

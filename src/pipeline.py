@@ -23,10 +23,11 @@ class Pipeline:
         self.texts = load_texts()
         self.reranker = load_reranker()
 
-    def search(self, query, k=10, *, timings=None, vector=None):
+    def search(self, query, k=10, *, timings=None, vector=None, rerank=True):
         """Возвращает до k документов с фрагментами, которые оценивал MiniLM.
 
         vector заменяет вектор запроса для dense, например вектор HyDE.
+        При rerank=False возвращаем порядок RRF и его оценки.
         """
         if not 1 <= k <= TOP_N:
             raise ValueError(f"k must be between 1 and {TOP_N}")
@@ -41,9 +42,13 @@ class Pipeline:
         dense, best = dense_scores(self.ids, self.vectors, vector)
         dense = ranked(dense)
         after_dense = perf_counter()
-        hybrid = ranked(rrf(bm25, dense))
+        fused = rrf(bm25, dense)
+        hybrid = ranked(fused)
         after_rrf = perf_counter()
-        head = rerank_hybrid(self.reranker, query, hybrid, best, self.texts)
+        if rerank:
+            head = rerank_hybrid(self.reranker, query, hybrid, best, self.texts)
+        else:
+            head = [(d, fused[d]) for d in hybrid[:TOP_N]]
         results = []
         for doc_id, score in head[:k]:
             row = best[doc_id]
