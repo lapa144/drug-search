@@ -34,7 +34,7 @@ if ! ollama list >/dev/null 2>&1; then
     exit 1
 fi
 model=$("$python" -c "from src.llm import MODEL; print(MODEL)")
-ollama list | grep -q "^$model " || ollama pull "$model"
+ollama show "$model" >/dev/null 2>&1 || ollama pull "$model"
 "$python" -m src.facts
 "$python" -m src.eval_rag
 
