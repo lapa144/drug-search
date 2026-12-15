@@ -1,0 +1,80 @@
+qid	fact_id	fact	pattern
+1	1	Taking ibuprofen or other NSAIDs with warfarin raises the risk of serious gastrointestinal bleeding.	bleed;warfarin|anticoagul|blood thinn
+1	2	The effect of NSAIDs and warfarin on bleeding is synergistic, the risk is higher than with either drug alone.	synergi|either drug alone|higher than|more than either
+1	3	Short-term studies did not show a significant effect of ibuprofen on prothrombin time in patients on coumarin-type anticoagulants.	prothrombin|clotting factor
+2	1	Grapefruit juice can raise the plasma level of simvastatin.	grapefruit;level|concentration|plasma|exposure
+2	2	This raises the risk of myopathy and rhabdomyolysis.	myopathy|rhabdomyolysis|muscle
+2	3	Avoid grapefruit juice when taking simvastatin.	avoid|should not|do not drink|not recommended
+3	1	Calcium carbonate can bind levothyroxine and reduce its absorption.	calcium;bind|chelate|absor
+3	2	Take levothyroxine at least 4 hours before or after such drugs.	4 hours|four hours
+3	3	Otherwise monitor TSH levels.	tsh|thyroid function|thyroid level
+6	1	ACE inhibitors such as lisinopril can cause a persistent dry cough.	cough;persistent|dry|nonproductive|non-productive
+6	2	The cough can lead to discontinuation of the ACE inhibitor and goes away after stopping it.	discontinu|resolv|disappear|goes away|stopping
+6	3	Patients with ACE-inhibitor cough coughed less on losartan than on lisinopril in trials.	losartan|angiotensin receptor|arb
+8	1	Rash is one of the most common adverse reactions to amoxicillin.	rash;common|side effect|adverse
+8	2	Allopurinol taken with amoxicillin increases the incidence of rash.	allopurinol
+8	3	Serious skin reactions such as SJS, TEN, DRESS, AGEP or erythema multiforme have been reported.	stevens|sjs|necrolysis|dress|agep|erythema multiforme|exfoliative|serious skin
+8	4	These reactions are hypersensitivity phenomena and usually reverse after the drug is stopped.	hypersensitiv|allergic
+9	1	Dizziness is one of the most common adverse reactions to gabapentin.	dizz
+9	2	Somnolence is also common.	somnolen|drows|sleepi
+9	3	Dizziness and somnolence are among the reactions that most often led to withdrawal from treatment.	withdraw|discontinu
+9	4	Other common reactions include ataxia, fatigue, nystagmus and peripheral edema.	ataxia|coordination|fatigue|edema|nystagmus
+10	1	Myalgia is among the reactions that most often led to discontinuation of atorvastatin.	myalgia|muscle pain;discontinu|stop
+10	2	Atorvastatin can cause myopathy and rhabdomyolysis.	myopathy|rhabdomyolysis|myositis
+10	3	The risk grows with fibrates, gemfibrozil, colchicine, niacin or a lot of grapefruit juice.	fibrate|gemfibrozil|colchicine|grapefruit|niacin|cyclosporin
+10	4	Patients should be monitored for signs of myopathy, especially when starting therapy or raising the dose.	monitor|report|tell your doctor|contact
+11	1	Sumatriptan is indicated for the acute treatment of migraine with or without aura in adults.	migraine;acute|aura|attack
+11	2	It is not indicated for the prevention of migraine attacks.	prevent|prophyla
+11	3	It is not indicated for cluster headache.	cluster
+11	4	A second dose may be taken at least 2 hours after the first, up to 200 mg a day.	2 hours|two hours|200 mg
+12	1	Antihistamine eye drops such as olopatadine or ketotifen temporarily relieve itchy eyes.	olopatadine|ketotifen|antihistamine|pheniramine
+12	2	They relieve itching due to pollen, ragweed, grass, animal hair and dander.	pollen|ragweed|grass|dander|animal hair
+12	3	Adults and children 2 years and older put 1 drop in the affected eye once or twice daily.	1 drop|one drop
+12	4	Contact lenses should be removed before use.	contact lens
+13	1	Nicotine patches reduce withdrawal symptoms, including nicotine craving, when quitting smoking.	withdrawal|craving
+13	2	Start using the patch on the quit day and stop smoking completely.	quit day|stop smoking completely|completely stop
+13	3	Apply one new patch every 24 hours to clean, dry, hairless skin.	24 hours|every day|each day|daily
+13	4	The starting step depends on the number of cigarettes smoked per day.	step 1|step 2|21 mg|14 mg|cigarettes
+13	5	Ask a doctor before use if you have heart disease, a recent heart attack or irregular heartbeat.	heart
+14	1	Creams with colloidal oatmeal or hydrocortisone temporarily relieve itching and irritation due to eczema.	oatmeal|hydrocortisone|skin protectant
+14	2	Prescription fluticasone propionate cream 0.05% treats atopic dermatitis.	fluticasone|corticosteroid|steroid
+14	3	Apply a thin film once or twice daily.	once or twice daily|twice daily|thin film|thin layer
+14	4	Stop use and ask a doctor if the condition worsens or lasts more than 7 days.	worsen|7 days|seven days
+15	1	Over-the-counter proton pump inhibitors such as omeprazole, esomeprazole or lansoprazole treat frequent heartburn.	omeprazole|esomeprazole|lansoprazole|proton pump
+15	2	Take one dose a day for 14 days.	14 days|14-day|fourteen days
+15	3	It is not for immediate relief and may take 1 to 4 days for full effect.	1 to 4 days|1-4 days|immediate|full effect
+15	4	Do not repeat a course more often than every 4 months unless directed by a doctor.	4 months|four months
+17	1	Naproxen sodium 550 mg may be taken every 12 hours.	12 hours
+17	2	Or 275 mg every 6 to 8 hours as required.	6 to 8|6-8
+17	3	For acute gout, 250 mg every 8 hours after the starting dose.	every 8 hours|gout
+17	4	The total daily dose should not exceed 1250 mg of naproxen or 1375 mg of naproxen sodium.	1250|1,250|1375|1,375
+19	1	Adults start with 2 sprays in each nostril once daily.	2 sprays|two sprays
+19	2	After symptoms are controlled the dose can be reduced to 1 spray in each nostril once daily.	1 spray|one spray
+19	3	Children 4 years and older start with 1 spray in each nostril, younger children should not use it.	children|4 years
+19	4	Do not exceed 2 sprays in each nostril per day.	exceed|maximum|max
+20	1	Patients with GFR below 30 mL/min should not receive the 875 mg dose.	875
+20	2	With GFR 10 to 30 mL/min give 500 mg or 250 mg every 12 hours.	12 hours;10
+20	3	With GFR below 10 mL/min give 500 mg or 250 mg every 24 hours.	24 hours
+20	4	Patients on hemodialysis get an additional dose during and at the end of dialysis.	dialysis
+21	1	Avoid NSAIDs including ibuprofen at about 30 weeks of pregnancy and later.	30 weeks|last 3 months|last three months
+21	2	NSAIDs can cause premature closure of the fetal ductus arteriosus.	ductus
+21	3	From about 20 weeks NSAIDs may cause fetal kidney problems and oligohydramnios.	oligohydramnios|amniotic fluid|fetal renal|fetal kidney
+21	4	If needed between 20 and 30 weeks, use the lowest effective dose for the shortest time.	lowest effective|shortest
+21	5	Ibuprofen may cause problems in the unborn child or complications during delivery.	delivery|unborn
+22	1	Ask a doctor before using a decongestant if you have high blood pressure.	doctor|pharmacist|health care|healthcare
+22	2	The same applies to heart disease, thyroid disease, diabetes or an enlarged prostate.	heart disease|thyroid|diabetes|prostate
+22	3	Stop use if nervousness, dizziness or sleeplessness occur.	nervous|sleepless|dizz
+22	4	Do not exceed the recommended dosage.	exceed|recommended dos
+23	1	Metformin is contraindicated when eGFR is below 30 mL/min/1.73 m2.	below 30|less than 30|under 30|<30|< 30
+23	2	Starting metformin with eGFR between 30 and 45 is not recommended.	45
+23	3	Stop metformin at or before an iodinated contrast imaging procedure in some patients.	contrast|imaging
+23	4	Metformin carries a risk of lactic acidosis.	lactic acidosis
+24	1	Nitroglycerin is contraindicated in patients who use a PDE-5 inhibitor such as sildenafil.	contraindicat|do not|should not|must not|not take|not use
+24	2	PDE-5 inhibitors potentiate the blood pressure lowering effect of nitrates.	hypotens|blood pressure
+24	3	Low blood pressure from nitrates can cause fainting, weakness or collapse.	syncope|faint|collapse|dizz|lightheaded|weakness
+24	4	Sildenafil belongs to PDE-5 inhibitors.	pde|phosphodiesterase
+25	1	Do not use these cold medicines while taking a prescription MAOI.	do not use|should not|avoid|not take
+25	2	Also avoid them for 2 weeks after stopping the MAOI.	2 weeks|two weeks|14 days
+25	3	MAOIs are certain drugs for depression, psychiatric or emotional conditions or Parkinson's disease.	depression|psychiatric|emotional|parkinson
+25	4	If you do not know whether your drug contains an MAOI, ask a doctor or pharmacist.	pharmacist|not know|not sure|unsure
+25	5	The warning is on cough and cold products with dextromethorphan, phenylephrine, chlorpheniramine and similar ingredients.	dextromethorphan|phenylephrine|pseudoephedrine|chlorpheniramine|doxylamine|decongestant|cough suppress

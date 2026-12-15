@@ -1,6 +1,7 @@
 import csv
 import hashlib
 import json
+import os
 
 import numpy as np
 import torch
@@ -14,7 +15,7 @@ MODEL = "BAAI/bge-small-en-v1.5"
 REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 QUERIES_PATH = DATA_DIR.parent / "queries/queries.tsv"
-SEED = 20260605
+SEED = int(os.environ.get("SEED", 20260605))
 
 
 def read_queries():
