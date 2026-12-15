@@ -5,6 +5,7 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 
+from src.facts import supports
 from src.hyde import hyde_vector
 from src.llm import LLM
 from src.passages import doc_passages, split_passages
@@ -84,3 +85,12 @@ class HydeTest(unittest.TestCase):
         hits = pipe.search("q", 1, vector=np.array([0, 1]))
         pipe.encoder.encode.assert_not_called()
         self.assertEqual(hits[0]["doc_id"], "b")
+
+
+class FactTest(unittest.TestCase):
+    def test_supports(self):
+        self.assertTrue(supports("dizz", "It may cause Dizziness."))
+        self.assertFalse(supports("ck", "check the label"))
+        self.assertTrue(supports("bleed;warfarin|anticoagul", "bleeding with anticoagulants"))
+        self.assertFalse(supports("bleed;warfarin|anticoagul", "bleeding risk"))
+        self.assertTrue(supports("6 to 8|6-8", "every 6-8 hours"))
