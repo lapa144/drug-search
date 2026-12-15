@@ -1,3 +1,4 @@
+import argparse
 from statistics import mean
 
 import numpy as np
@@ -107,15 +108,24 @@ def write_answers(answers, facts, path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Evaluate RAG and write results/rag.md")
+    parser.add_argument("--extend-pool", action="store_true",
+                        help="Append unjudged top-10 pairs to judging/pool.tsv")
+    args = parser.parse_args()
     queries = read_queries()
     qrels = load_qrels()
     facts = load_facts()
     digest = model_digest()
     rag = RAG()
     runs = get_runs(rag, queries)
-    # Новые пары попадают в пул без оценки, как в eval_rerank.
+    # Обычный запуск не меняет разметку. Новые пары добавляем только по флагу.
     for name, run in runs.items():
-        print(name, "new pairs:", extend_pool(run))
+        unjudged = sum(d not in qrels[q] for q in run for d in run[q][:10])
+        if args.extend_pool:
+            print(name, "new pairs:", extend_pool(run))
+        elif unjudged:
+            print(f"Warning: {name} has {unjudged} unjudged top-10 pairs. "
+                  "Run with --extend-pool and label them in judging/qrels.tsv.")
     rows, answers = evaluate(rag, runs, queries, qrels, facts)
 
     report = [
