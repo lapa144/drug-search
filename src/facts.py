@@ -20,9 +20,10 @@ def supports(pattern, text):
     """Группы через ';' обязательны, внутри группы хватает одного варианта через '|'.
 
     Вариант ищем без учёта регистра с начала слова: 'dizz' находит 'dizziness'.
+    Перед вариантом не должно быть буквы или цифры, так работают и варианты вроде '<30'.
     """
     return all(
-        any(re.search(r"\b" + re.escape(alt.strip()), text, re.IGNORECASE) for alt in group.split("|"))
+        any(re.search(r"(?<!\w)" + re.escape(alt.strip()), text, re.IGNORECASE) for alt in group.split("|"))
         for group in pattern.split(";")
     )
 
