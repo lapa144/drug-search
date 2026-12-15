@@ -34,14 +34,18 @@ def load_corpus():
 
 
 def doc_passages(ranking, corpus, n_docs=CONTEXT_DOCS):
-    """Фрагменты первых n_docs инструкций с разным текстом."""
-    seen, passages = set(), []
+    """Фрагменты первых n_docs инструкций с разным текстом, без повторов фрагментов."""
+    seen, seen_passages, passages = set(), set(), []
     for doc_id in ranking:
         doc = corpus[doc_id]
         if doc["text"] in seen:
             continue
         seen.add(doc["text"])
         for passage_id, text in enumerate(split_passages(doc["text"])):
+            # Разные инструкции часто содержат одинаковые абзацы.
+            if text in seen_passages:
+                continue
+            seen_passages.add(text)
             passages.append({
                 "doc_id": doc_id,
                 "passage_id": passage_id,

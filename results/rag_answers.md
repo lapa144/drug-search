@@ -16,15 +16,15 @@ Ibuprofen and warfarin have a synergistic effect on bleeding, increasing the ris
 
 ## q2. Can I drink grapefruit juice while taking simvastatin?
 
-You should avoid grapefruit juice while taking simvastatin. Grapefruit juice can raise the plasma levels of simvastatin and increase the risk of myopathy and rhabdomyolysis [1].
+You should avoid grapefruit juice while taking simvastatin. Grapefruit juice can raise the plasma levels of simvastatin and may increase the risk of myopathy and rhabdomyolysis [1].
 
 Факты в ответе: 1, 2, 3 из 3.
 
 1. Simvastatin — `807e5be4-6f87-48b4-8a3b-e4ad1061e706` #23
 2. Simvastatin — `37860f3f-984e-419a-a262-3bacc766953e` #18
 3. Amlodipine and Atorvastatin — `5d7ca186-f22b-465f-913b-c020240b2c66` #44
-4. Amlodipine and Atorvastatin — `14124e56-77ba-426d-8f5a-dbe42eda1a20` #46
-5. Atorvastatin calcium — `46eeb12f-7e38-4828-b7d1-26b6155bc64a` #26
+4. Atorvastatin calcium — `46eeb12f-7e38-4828-b7d1-26b6155bc64a` #26
+5. Atorvastatin calcium — `46eeb12f-7e38-4828-b7d1-26b6155bc64a` #25
 
 ## q3. How far apart should I take levothyroxine and calcium supplements?
 
@@ -40,15 +40,15 @@ According to the labels, you should take levothyroxine at least 4 hours apart fr
 
 ## q6. lisinopril cough
 
-The incidence of cough associated with lisinopril therapy, in patients who had typical ACE-inhibitor cough when challenged with lisinopril, was 69% in one study and 62% in another [1].
+According to the passages, the incidence of cough in patients treated with lisinopril was significantly higher compared to those treated with losartan or hydrochlorothiazide. In both studies, the cough incidence was much higher for lisinopril than for losartan. For example, in one study, 69% of patients experienced cough with lisinopril, while only 17% experienced it with losartan [1, 2, 3, 4, 5].
 
-Факты в ответе: нет из 3.
+Факты в ответе: 3 из 3.
 
 1. Losartan Potassium — `2aa24bb1-0e65-4ec5-9579-a7b5fea3479f` #11
-2. Losartan Potassium — `ba76eb91-bea6-4e37-e053-2a95a90a065a` #11
-3. Losartan Potassium — `43fa4762-cc0c-4a3b-a527-6aa7fb7c5464` #11
-4. Losartan Potassium — `e136356b-e4d2-4e00-a409-35825c5637c9` #11
-5. Losartan Potassium — `2aa24bb1-0e65-4ec5-9579-a7b5fea3479f` #12
+2. Losartan Potassium — `2aa24bb1-0e65-4ec5-9579-a7b5fea3479f` #12
+3. Losartan Potassium — `43fa4762-cc0c-4a3b-a527-6aa7fb7c5464` #12
+4. Losartan Potassium — `ba76eb91-bea6-4e37-e053-2a95a90a065a` #12
+5. Losartan Potassium — `e136356b-e4d2-4e00-a409-35825c5637c9` #12
 
 ## q8. rash after taking amoxicillin
 
@@ -64,15 +64,15 @@ A rash can occur after taking amoxicillin. The concurrent administration of allo
 
 ## q9. Can gabapentin make me dizzy?
 
-Yes, dizziness is listed as one of the most common adverse reactions associated with gabapentin treatment for postherpetic neuralgia [1, 2, 3, 4, 5].
+Yes, dizziness is listed as one of the most common adverse reactions associated with gabapentin, occurring in a significant number of patients [1, 2, 4].
 
 Факты в ответе: 1 из 4.
 
 1. Gabapentin — `fbc05ceb-2e69-3c37-e053-6394a90ac4f4` #2
-2. GABAPENTIN — `c9f0cceb-b24e-4526-b873-fedd877d6bc6` #3
-3. gabapentin — `969cccfc-e56a-49da-9d36-47c0c3fad7f8` #2
-4. Gabapentin — `c898711b-9a65-1816-e053-2995a90a855e` #3
-5. gabapentin — `969cccfc-e56a-49da-9d36-47c0c3fad7f8` #4
+2. gabapentin — `969cccfc-e56a-49da-9d36-47c0c3fad7f8` #2
+3. Gabapentin — `c898711b-9a65-1816-e053-2995a90a855e` #3
+4. Gabapentin — `d592d828-8df1-480d-b179-bb9260a9c824` #6
+5. Gabapentin — `d592d828-8df1-480d-b179-bb9260a9c824` #2
 
 ## q10. muscle pain on atorvastatin
 
@@ -88,15 +88,15 @@ Muscle pain, referred to as musculoskeletal pain in the medical literature, has 
 
 ## q11. What is sumatriptan used for?
 
-Sumatriptan is used for the acute treatment of migraine with or without aura in adults [1, 2, 3, 4]. It is also indicated for the acute treatment of cluster headache in adults [5].
+Sumatriptan is used for the acute treatment of migraine with or without aura in adults [1, 2, 4, 5]. It is also indicated for the acute treatment of cluster headache in adults [3, 4].
 
 Факты в ответе: 1, 3 из 4.
 
 1. Sumatriptan — `082d05f6-3850-0fa2-e063-6294a90a0c66` #1
-2. Sumatriptan — `e90b0eea-c424-4f00-98da-6ed6e80de1f6` #1
-3. Sumatriptan — `082d05f6-3850-0fa2-e063-6294a90a0c66` #0
-4. Sumatriptan — `e90b0eea-c424-4f00-98da-6ed6e80de1f6` #0
-5. Sumatriptan — `9b1bb8c9-be3a-47c3-b3bc-9c983cde7d23` #1
+2. Sumatriptan — `082d05f6-3850-0fa2-e063-6294a90a0c66` #0
+3. Sumatriptan — `9b1bb8c9-be3a-47c3-b3bc-9c983cde7d23` #1
+4. Sumatriptan — `9b1bb8c9-be3a-47c3-b3bc-9c983cde7d23` #0
+5. Sumatriptan — `2efd4269-5657-9669-e063-6394a90a583a` #0
 
 ## q12. eye drops for itchy eyes from allergies
 
@@ -112,15 +112,15 @@ Eye drops for itchy eyes from allergies can be found in several products. For ex
 
 ## q13. nicotine patches to quit smoking
 
-Nicotine patches can help reduce withdrawal symptoms and nicotine craving when quitting smoking. To apply, use one patch daily on clean, dry skin, changing the application site each day. Follow the specific schedule provided if you smoke more than 20 cigarettes per day, adjusting the patch amount accordingly [1, 4, 5].
+Nicotine patches can help reduce withdrawal symptoms and cravings when quitting smoking. To apply, clean and dry the skin, then press the patch onto the skin for 10 seconds. Dispose of used patches by folding the sticky ends together and placing them in the provided pouch. [1, 3, 5]
 
-Факты в ответе: 1, 3, 4 из 5.
+Факты в ответе: 1 из 5.
 
 1. NicDuic Quit Smoking Nicotine Patches — `3d5718f3-c175-6b64-e063-6394a90aa6f1` #0
 2. Nicotine Patches — `4d4427b0-25c3-ddf6-e063-6394a90a6153` #0
-3. WOFANLI Quit Smoking Nicotine Patches — `413008cd-d239-1453-e063-6394a90a74f2` #0
-4. NicDuic Quit Smoking Nicotine Patches — `3d5718f3-c175-6b64-e063-6394a90aa6f1` #5
-5. NicDuic Quit Smoking Nicotine Patches — `3d5718f3-c175-6b64-e063-6394a90aa6f1` #4
+3. NicDuic Quit Smoking Nicotine Patches — `3d5718f3-c175-6b64-e063-6394a90aa6f1` #5
+4. NicDuic Quit Smoking Nicotine Patches — `3d5718f3-c175-6b64-e063-6394a90aa6f1` #4
+5. WOFANLI Quit Smoking Nicotine Patches — `4582b4e9-0c24-069d-e063-6394a90a6f4b` #0
 
 ## q14. eczema cream
 
@@ -148,39 +148,39 @@ The labels found do not specifically mention what to take for frequent heartburn
 
 ## q17. How many hours should I wait between doses of naproxen?
 
-The labels indicate that you should wait 6 to 8 hours between doses of naproxen tablets [2, 3, 4], and 12 hours between doses of naproxen sodium tablets for acute conditions [1].
+The labels indicate that you should wait 6 to 8 hours between doses for naproxen tablets [2, 4], and 8 hours between doses for naproxen sodium tablets [1, 5].
 
-Факты в ответе: 1, 2 из 4.
+Факты в ответе: 2 из 4.
 
 1. Naproxen Sodium — `0e7697ad-25c6-4405-9f9b-791633cb1ef7` #36
 2. Naproxen — `86a3e612-3bfe-432f-9afd-972bb8a6644e` #38
-3. Naproxen — `545fe39a-4777-b149-e063-6394a90a53cf` #39
-4. Naproxen — `000155a8-709c-44e5-a75f-cd890f3a7caf` #39
-5. Naproxen — `86a3e612-3bfe-432f-9afd-972bb8a6644e` #39
+3. Naproxen — `86a3e612-3bfe-432f-9afd-972bb8a6644e` #39
+4. Naproxen — `e0f430fd-4511-41c8-b5e9-894abe4f3c37` #29
+5. Naproxen Sodium — `0e7697ad-25c6-4405-9f9b-791633cb1ef7` #37
 
 ## q19. How many sprays of fluticasone should I use in each nostril?
 
-The recommended starting dosage is 2 sprays in each nostril once daily (total daily dose, 200 mcg). If adequate control is achieved, the dosage can be decreased to 1 spray in each nostril once daily. The maximum total daily dosage should not exceed 2 sprays in each nostril (200 mcg/day). [1, 4, 5]
+The number of sprays of fluticasone propionate to use in each nostril can vary based on the individual's response to the medication. For adults and children aged 4 years and older, the starting dose is 1 spray in each nostril once daily [3, 4, 5]. If this dose is not effective, the dose can be increased to 2 sprays in each nostril once daily, but the maximum total daily dose should not exceed 200 mcg [1, 2, 3, 4, 5]. Once adequate control is achieved, the dosage should be decreased to 1 spray in each nostril once daily [1, 5].
 
-Факты в ответе: 1, 2, 4 из 4.
+Факты в ответе: 1, 2, 3, 4 из 4.
 
 1. Fluticasone Propionate — `3b1849e1-bd0b-42e4-a4ac-f156dc18604a` #15
 2. Fluticasone Propionate — `4916301d-bcc8-4cd1-86b4-7bf0aecfbf68` #23
-3. Fluticasone Propionate — `1d5d5f27-6565-4e7b-9923-faa3d15cb1c4` #23
-4. Fluticasone Propionate — `4916301d-bcc8-4cd1-86b4-7bf0aecfbf68` #21
-5. Fluticasone Propionate — `1d5d5f27-6565-4e7b-9923-faa3d15cb1c4` #21
+3. Fluticasone Propionate — `4916301d-bcc8-4cd1-86b4-7bf0aecfbf68` #21
+4. Fluticasone Propionate — `3b1849e1-bd0b-42e4-a4ac-f156dc18604a` #14
+5. Fluticasone Propionate — `4916301d-bcc8-4cd1-86b4-7bf0aecfbf68` #22
 
 ## q20. amoxicillin dose adjustment in severe renal impairment
 
-The dose of amoxicillin in patients with severe renal impairment is adjusted based on the glomerular filtration rate (GFR). For GFR 10 to 30 mL/min, the dose is 500 mg or 250 mg every 12 hours, depending on the severity of the infection. For GFR less than 10 mL/min, the dose is 500 mg or 250 mg every 24 hours, depending on the severity of the infection. Additionally, a dose is administered both during and at the end of hemodialysis [1, 3, 5].
+The dosing of Amoxicillin in patients with severe renal impairment is adjusted based on the glomerular filtration rate (GFR). For GFR 10 to 30 mL/min, a dose of 500 mg or 250 mg every 12 hours is recommended, depending on the severity of the infection [1]. For GFR less than 10 mL/min, a dose of 500 mg or 250 mg every 24 hours is suggested, again depending on the severity of the infection. Additionally, a dose should be given both during and at the end of hemodialysis [1].
 
 Факты в ответе: 2, 3 из 4.
 
 1. Amoxicillin — `26469497-14c2-adb2-e063-6394a90af30a` #23
-2. Amoxicillin — `4fb7837e-964c-4d38-a3a5-b384b1bd6e08` #24
-3. Amoxicillin — `26469497-14c2-adb2-e063-6394a90af30a` #22
-4. Amoxicillin — `4fb7837e-964c-4d38-a3a5-b384b1bd6e08` #23
-5. Amoxicillin and Clavulanate Potassium — `a1d6bf78-4bb7-469e-ba39-318e14aaee29` #28
+2. Amoxicillin — `26469497-14c2-adb2-e063-6394a90af30a` #22
+3. Amoxicillin — `4fb7837e-964c-4d38-a3a5-b384b1bd6e08` #23
+4. Amoxicillin and Clavulanate Potassium — `a1d6bf78-4bb7-469e-ba39-318e14aaee29` #28
+5. Amoxicillin and Clavulanate Potassium — `ab1dbe70-696f-4ff9-a0c7-7406bff590ae` #31
 
 ## q21. ibuprofen in the third trimester of pregnancy
 
@@ -208,15 +208,15 @@ Yes, you should ask a doctor before using a nasal decongestant if you have high 
 
 ## q23. metformin contraindications
 
-Metformin hydrochloride extended-release tablets are contraindicated in patients with an estimated glomerular filtration rate (eGFR) below 30 mL/minute/1.73 m2 [1]. Additionally, concomitant administration with certain drugs, such as glyburide, is contraindicated [4,5].
+Metformin hydrochloride extended-release tablets are contraindicated in patients with an estimated glomerular filtration rate (eGFR) below 30 mL/minute/1.73 m2 [1]. Additionally, the use of metformin is contraindicated in patients with an estimated glomerular filtration rate between 30 to 45 mL/minute/1.73 m2 [1].
 
-Факты в ответе: 1 из 4.
+Факты в ответе: 1, 2 из 4.
 
 1. Metformin — `c047cf64-467a-40f3-be46-a1926b3b8d56` #13
 2. Metformin — `c047cf64-467a-40f3-be46-a1926b3b8d56` #2
 3. METFORMIN HYDROCHLORIDE EXTENDED RELEASE — `d7c1ff9e-4faa-4f65-9c87-e8108499791f` #2
 4. Glyburide and Metformin Hydrochloride — `7010b662-8b34-49ce-8e5b-73dee0821a60` #13
-5. Glyburide and Metformin Hydrochloride — `c284c146-436b-4eea-9dca-d7d21c82778c` #13
+5. Glipizide and Metformin HCl — `be4d2552-c964-4d09-ba7a-0d94320f968c` #21
 
 ## q24. Can I take sildenafil if I use nitroglycerin for chest pain?
 
@@ -232,12 +232,12 @@ The labels found do not answer whether you can take sildenafil if you use nitrog
 
 ## q25. Which cold medicines should I avoid while taking an MAOI?
 
-You should avoid using any cold medicines containing acetaminophen, such as those listed in [5], while taking a prescription monoamine oxidase inhibitor (MAOI) or for 2 weeks after stopping the MAOI drug. Additionally, you should not use the severe cold and flu Nighttime product [1] or the Nighttime Cold and Flu Relief [4] under the same conditions. Always ask a doctor or pharmacist if you are unsure about the contents of your medications.
+You should avoid using any cold medicines containing acetaminophen, such as Severe cold and flu Nighttime, Cold Max Nighttime, and Antigrip Cough and Cold, while taking a prescription monoamine oxidase inhibitor (MAOI) or for 2 weeks after stopping the MAOI drug. If you are unsure if your prescription drug contains an MAOI, or if any product contains acetaminophen, you should ask a doctor or pharmacist before taking these products. [1, 2, 4, 5]
 
 Факты в ответе: 1, 2, 4 из 5.
 
 1. Severe cold and flu Nighttime — `7c92bdcf-db1f-4299-982f-6a3da9cba6e6` #2
 2. Antigrip Cough and Cold — `25a23e5e-302a-7b7f-e063-6294a90a0463` #2
-3. Antigrip Cough and Cold — `25a23e5e-302a-7b7f-e063-6294a90a0463` #7
-4. Nighttime Cold and Flu Relief — `fdd0dadc-5313-4f6e-aef5-ca853efe5c4d` #7
-5. Cold Max Nighttime — `aa0d6762-b803-4630-8f74-780b7ea9acff` #2
+3. Nighttime Cold and Flu Relief — `fdd0dadc-5313-4f6e-aef5-ca853efe5c4d` #7
+4. Cold Max Nighttime — `aa0d6762-b803-4630-8f74-780b7ea9acff` #2
+5. Cold Max Nighttime — `aa0d6762-b803-4630-8f74-780b7ea9acff` #7
