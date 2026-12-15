@@ -1,9 +1,11 @@
 import unittest
+from unittest.mock import Mock
 
 import numpy as np
 
 from src.dense import dense_scores
 from src.fusion import convex, min_max, rrf
+from src.rerank import rerank
 from src.search import top_k
 
 
@@ -31,3 +33,14 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(convex(b, d, 0), min_max(d))
         with self.assertRaises(ValueError):
             convex(b, d, -1)
+
+    def test_rerank(self):
+        model = Mock()
+        model.predict.return_value = np.array([0.3, 0.9, 0.9])
+        passages = {"a": "x", "c": "y", "b": "z"}
+        results = rerank(model, "q", passages, batch_size=2)
+        self.assertEqual([d for d, _ in results], ["b", "c", "a"])
+        model.predict.assert_called_once_with(
+            [("q", "x"), ("q", "y"), ("q", "z")], batch_size=2, show_progress_bar=False
+        )
+        self.assertEqual(rerank(model, "q", {}), [])
