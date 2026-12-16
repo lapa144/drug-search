@@ -4,19 +4,23 @@ from statistics import mean
 import numpy as np
 
 from .bm25 import bm25_scores
-from .embed import SEED, read_queries
+from .dense import dense_scores
+from .embed import SEED, encode_queries, read_queries
 from .eval_dense import ROOT, load_qrels
 from .facts import load_facts, supports
+from .fusion import rrf
 from .llm import MODEL, model_digest
-from .metrics import ndcg_at_k
+from .metrics import average_precision, ndcg_at_k, reciprocal_rank
 from .rag import RAG
 from .rag_metrics import context_precision, context_recall, fact_coverage
 from .pool import extend_pool
+from .rerank import TOP_N
 from .search import ranked
 
 
 RAG_METRICS = ["Fact coverage", "Context precision", "Context recall"]
 METRICS = ["nDCG@10"] + RAG_METRICS
+SEARCH_METRICS = ["nDCG@10", "MAP@100", "MRR"]
 
 
 def permutation_test(delta, n=10000):
@@ -52,15 +56,22 @@ def paired_test(rows, name, base):
     return lines
 
 
+NAMES = ["BM25", "Dense", "Hybrid", "Hybrid + rerank", "Final без реранкера", "Final"]
+
+
 def get_runs(rag, queries):
+    """Все системы обрезаем до первых 100 документов, как у реранкера."""
     pipe = rag.pipe
-    runs = {"BM25": {}, "Final": {}, "Final без реранкера": {}, "Final без HyDE": {}}
+    runs = {name: {} for name in NAMES}
     for qid, query in queries.items():
-        scores = bm25_scores(pipe.index, pipe.lengths, query, avgdl=pipe.avgdl)
-        runs["BM25"][qid] = ranked(scores)
-        runs["Final"][qid] = rag.retrieve(query)
+        bm25 = ranked(bm25_scores(pipe.index, pipe.lengths, query, avgdl=pipe.avgdl))
+        dense = ranked(dense_scores(pipe.ids, pipe.vectors, encode_queries(pipe.encoder, [query])[0])[0])
+        runs["BM25"][qid] = bm25[:TOP_N]
+        runs["Dense"][qid] = dense[:TOP_N]
+        runs["Hybrid"][qid] = ranked(rrf(bm25, dense))[:TOP_N]
+        runs["Hybrid + rerank"][qid] = rag.retrieve(query, hyde=False)
         runs["Final без реранкера"][qid] = rag.retrieve(query, rerank=False)
-        runs["Final без HyDE"][qid] = rag.retrieve(query, hyde=False)
+        runs["Final"][qid] = rag.retrieve(query)
     return runs
 
 
@@ -69,7 +80,12 @@ def evaluate(rag, runs, queries, qrels, facts):
     for name, run in runs.items():
         rows[name], answers[name] = {}, {}
         for qid, query in queries.items():
-            row = {"nDCG@10": ndcg_at_k(run[qid], qrels[qid], 10)}
+            row = {
+                "nDCG@10": ndcg_at_k(run[qid], qrels[qid], 10),
+                "MAP@100": average_precision(run[qid], qrels[qid]),
+                "MRR": reciprocal_rank(run[qid], qrels[qid]),
+                "Полный ответ": float(any(qrels[qid].get(d) == 2 for d in run[qid][:10])),
+            }
             if qid in facts:
                 result = rag.answer(query, run[qid])
                 row["Fact coverage"] = fact_coverage(facts[qid], result["answer"])
@@ -139,17 +155,28 @@ def main():
         "Фрагменты во всех системах выбирает MiniLM по исходному запросу. "
         "Формулы в [README](../README.md).",
         "",
-        "Final — BM25 и dense с HyDE, RRF с k=60 и MiniLM на первых 100 документах. "
-        "В абляции без реранкера документы идут в порядке RRF, выбор фрагментов не меняется. "
-        "Без HyDE dense получает исходный запрос, это поиск CP3.",
+        "Dense — bi-encoder BGE по фрагментам, Hybrid — RRF BM25 и dense с k=60, "
+        "Hybrid + rerank — MiniLM на первых 100 документах Hybrid, это итоговая система CP3. "
+        "Final добавляет HyDE: dense ищет по вектору запроса и гипотетического фрагмента. "
+        "Final без реранкера — абляция, где документы идут в порядке RRF. "
+        "Hybrid + rerank одновременно служит абляцией Final без HyDE.",
         "",
-        "| Система | " + " | ".join(METRICS) + " | Оценено в топ-10 |",
-        "| --- |" + " ---: |" * (len(METRICS) + 1),
+        "## Сводная таблица",
+        "",
+        "Выдачу всех систем обрезаем до 100 документов, поэтому MAP@100 немного ниже MAP "
+        "по полной выдаче в [neural.md](neural.md). Полный ответ — хотя бы одна оценка 2 "
+        "в первой десятке.",
+        "",
+        "| Система | " + " | ".join(SEARCH_METRICS) + " | Полный ответ | "
+        + " | ".join(RAG_METRICS) + " | Оценено в топ-10 |",
+        "| --- |" + " ---: |" * (len(SEARCH_METRICS) + len(RAG_METRICS) + 2),
     ]
     for name, run in runs.items():
         judged = sum(d in qrels[q] for q in run for d in run[q][:10])
-        values = " | ".join(f"{average(rows[name], m):.4f}" for m in METRICS)
-        report.append(f"| {name} | {values} | {judged}/{10 * len(run)} |")
+        hits = sum(row["Полный ответ"] for row in rows[name].values())
+        search = " | ".join(f"{average(rows[name], m):.4f}" for m in SEARCH_METRICS)
+        answer = " | ".join(f"{average(rows[name], m):.4f}" for m in RAG_METRICS)
+        report.append(f"| {name} | {search} | {hits:.0f}/{len(run)} | {answer} | {judged}/{10 * len(run)} |")
     report += [
         "",
         "## По запросам",
@@ -164,20 +191,26 @@ def main():
         report.append(f"| {qid} | {len(facts[qid])} | {values} |")
     report += [
         "",
-        "## Парный тест Final и BM25",
+        "## Парные тесты",
         "",
         "Сравниваем значения по одним и тем же запросам. p — двусторонний перестановочный тест: "
         "в каждой из 10 000 выборок случайно меняем знак разницы по каждому запросу. "
         "95%-й интервал — парный бутстрэп средней разницы, 10 000 выборок с возвращением. "
         f"Seed {SEED}. Поправку на множественные сравнения не делаем.",
         "",
+        "### Final и BM25",
+        "",
         *paired_test(rows, "Final", "BM25"),
+        "",
+        "### Final и Hybrid",
+        "",
+        *paired_test(rows, "Final", "Hybrid"),
         "",
         "[Ответы итоговой системы](rag_answers.md)",
     ]
     (ROOT / "results/rag.md").write_text("\n".join(report) + "\n", encoding="utf-8")
     write_answers(answers["Final"], facts, ROOT / "results/rag_answers.md")
-    print("\n".join(report[:12 + len(runs)]))
+    print("\n".join(report[:16 + len(runs)]))
 
 
 if __name__ == "__main__":
