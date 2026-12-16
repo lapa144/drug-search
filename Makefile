@@ -2,7 +2,7 @@ PYTHON ?= python3.12
 VENV := .venv
 PY := $(VENV)/bin/python
 
-.PHONY: reproduce setup test rag clean-llm
+.PHONY: reproduce setup test rag demo clean-llm
 
 reproduce: setup
 	./reproduce.sh
@@ -20,6 +20,9 @@ test: setup
 
 rag: setup
 	$(PY) -m src.eval_rag
+
+demo: setup
+	$(PY) -m src.demo 3 7 13
 
 clean-llm:
 	rm -f data/llm_cache.jsonl
